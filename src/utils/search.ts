@@ -1,0 +1,139 @@
+import Fuse from 'fuse.js';
+import type { Dossier, ThemeCluster, UpscPaper } from '../types/dossier';
+
+export interface DossierFilterOptions {
+  query?: string;
+  paper?: UpscPaper | 'ALL';
+  year?: number | 'ALL';
+  themeSlug?: string | 'ALL';
+}
+
+const THEME_METADATA: Record<
+  string,
+  { description: string; revisionSummary: string }
+> = {
+  'philosophy-and-decision-making': {
+    description:
+      'Philosophical Section-A Essay prompts testing dialectic balance between intuition, rationality, ethical statecraft, and administrative judgment.',
+    revisionSummary:
+      'Anchor philosophical essays in dualities rather than extremes: pair Kahneman (System 1/2) and Herbert Simon (Bounded Rationality) with Constitutional constraints (Article 14, S.R. Bommai) and Indian governance breakthroughs like UPI.',
+  },
+  'polity-and-constitutionalism': {
+    description:
+      'Core GS-2 & Essay jurisprudence covering Basic Structure, Constitutional Morality, Federalism, and Fundamental Rights proportionality.',
+    revisionSummary:
+      'Trace doctrines directly to Constituent Assembly Debates (Dr. Ambedkar, Nov 4, 1948) and the Golden Triangle (Articles 14, 19, 21), balancing transformative rights (Navtej Johar) with institutional restraint (NCT Delhi, Puttaswamy).',
+  },
+  'environment-and-economy': {
+    description:
+      'Cross-cutting GS-3 & Essay themes uniting ecological stewardship, natural capital accounting, circular bioeconomy, and climate federalism.',
+    revisionSummary:
+      'Reframe conservation as macroeconomic infrastructure: cite the Dasgupta Review, 15th Finance Commission (10% Forest & Ecology devolution), ISFR 24.62% cover, FRA 2006 (Mendha Lekha), and Article 48A / 51A(g).',
+  },
+};
+
+export function createDossierFuse(dossiers: Dossier[]): Fuse<Dossier> {
+  return new Fuse(dossiers, {
+    includeScore: true,
+    threshold: 0.22,
+    minMatchCharLength: 2,
+    ignoreLocation: true,
+    keys: [
+      { name: 'title', weight: 0.32 },
+      { name: 'theme', weight: 0.16 },
+      { name: 'tags', weight: 0.16 },
+      { name: 'paper', weight: 0.08 },
+      { name: 'year', weight: 0.08 },
+      { name: 'decodingTheDemand.coreTension', weight: 0.08 },
+      { name: 'multiDimensionalAnalysis.constitutionalArticles', weight: 0.06 },
+      { name: 'multiDimensionalAnalysis.committeesOrJudgments', weight: 0.06 },
+      { name: 'toppersUnderlineBox.term', weight: 0.1 },
+    ],
+  });
+}
+
+export function searchAndFilterDossiers(
+  dossiers: Dossier[],
+  options: DossierFilterOptions
+): Dossier[] {
+  const { query = '', paper = 'ALL', year = 'ALL', themeSlug = 'ALL' } = options;
+  const trimmed = query.trim();
+
+  let working = dossiers;
+  if (trimmed.length > 0) {
+    const fuse = createDossierFuse(dossiers);
+    working = fuse.search(trimmed).map((res) => res.item);
+  }
+
+  return working.filter((item) => {
+    if (paper !== 'ALL' && item.paper !== paper) return false;
+    if (year !== 'ALL' && item.year !== year) return false;
+    if (themeSlug !== 'ALL' && item.themeSlug !== themeSlug) return false;
+    return true;
+  });
+}
+
+export function buildThemeClusters(dossiers: Dossier[]): ThemeCluster[] {
+  const grouped = new Map<string, Dossier[]>();
+  for (const d of dossiers) {
+    const list = grouped.get(d.themeSlug) ?? [];
+    list.push(d);
+    grouped.set(d.themeSlug, list);
+  }
+
+  const clusters: ThemeCluster[] = [];
+  for (const [themeSlug, items] of grouped.entries()) {
+    const sorted = [...items].sort((a, b) => b.year - a.year);
+    const meta = THEME_METADATA[themeSlug];
+    const keywordCounts = new Map<string, number>();
+    for (const item of sorted) {
+      for (const box of item.toppersUnderlineBox) {
+        keywordCounts.set(box.term, (keywordCounts.get(box.term) ?? 0) + 1);
+      }
+    }
+
+    const highFrequencyKeywords = Array.from(keywordCounts.keys()).slice(0, 6);
+
+    clusters.push({
+      theme: sorted[0].theme,
+      themeSlug,
+      description:
+        meta?.description ??
+        `Chronological UPSC Mains PYQ research dossiers under ${sorted[0].theme}.`,
+      revisionSummary:
+        meta?.revisionSummary ??
+        `Consolidate Constitutional Articles, landmark Supreme Court judgments, and empirical committee anchors across ${sorted.length} PYQs.`,
+      highFrequencyKeywords,
+      totalHistoricalAppearances: sorted.length,
+      dossiers: sorted,
+    });
+  }
+
+  return clusters.sort((a, b) => a.theme.localeCompare(b.theme));
+}
+
+export function getAvailableYears(dossiers: Dossier[]): number[] {
+  return Array.from(new Set(dossiers.map((d) => d.year))).sort((a, b) => b - a);
+}
+
+export function getAvailablePapers(dossiers: Dossier[]): UpscPaper[] {
+  const order: UpscPaper[] = ['Essay', 'GS-1', 'GS-2', 'GS-3', 'GS-4'];
+  const present = new Set(dossiers.map((d) => d.paper));
+  return order.filter((p) => present.has(p));
+}
+
+export function getRelatedDossiers(
+  dossiers: Dossier[],
+  current: Dossier,
+  limit = 2
+): Dossier[] {
+  return dossiers
+    .filter((d) => d.slug !== current.slug)
+    .sort((a, b) => {
+      const aSameTheme = a.themeSlug === current.themeSlug ? 1 : 0;
+      const bSameTheme = b.themeSlug === current.themeSlug ? 1 : 0;
+      if (aSameTheme !== bSameTheme) return bSameTheme - aSameTheme;
+      return b.year - a.year;
+    })
+    .slice(0, limit);
+}
