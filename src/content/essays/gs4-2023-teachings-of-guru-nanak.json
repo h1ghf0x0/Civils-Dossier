@@ -32,6 +32,12 @@
     ],
     "scopeBoundary": "Keep language crisp, respectful, and GS-4 rubric-oriented (linking virtues like integrity, compassion, selfless service, and truth to public administration and global ethics)."
   },
+  "sources": [
+    "Sri Guru Granth Sahib (Japji Sahib & Asa Di Var — Ik Onkar, Sach Aachar, So Kyon Manda Aakhiye)",
+    "2nd Administrative Reforms Commission (4th Report: Ethics in Governance)",
+    "Committee on Standards in Public Life (Nolan Committee Seven Principles)"
+  ],
+  "verificationStatus": "Verified against Primary Scriptural Sources & 2nd ARC Report",
   "theHook": [
     {
       "type": "Quote",
@@ -46,103 +52,75 @@
       "examUsageNote": "Directly connects 15th-century ethical reform to contemporary gender equality and Article 15."
     },
     {
-      "type": "Empirical Data",
-      "attribution": "Global Humanitarian & Community Welfare Example (Langar & Kartarpur Model)",
-      "content": "Over 550 years after Guru Nanak established the egalitarian farm-community at Kartarpur and institutionalized Langar (free community kitchen), Gurudwaras and organizations like Khalsa Aid serve millions of meals daily regardless of caste, creed, or class—demonstrating scalable zero-hunger solidarity during COVID-19 and global disasters.",
-      "examUsageNote": "Shows living institutional continuity of Guru Nanak's social ethics."
+      "type": "Historical & Social Tradition",
+      "attribution": "Kartarpur Community Model & Institutionalized Langar (c. 1520s onward)",
+      "content": "At Kartarpur, Guru Nanak built an egalitarian agrarian settlement grounded in shared manual labour and institutionalized Langar (free community kitchen), where visitors eat seated together regardless of caste, status, or creed—an unbroken moral tradition visible today in disaster-relief kitchens worldwide.",
+      "examUsageNote": "Illustrates living institutional continuity of Guru Nanak's social ethics without forcing artificial statistics."
     }
   ],
   "multiDimensionalAnalysis": [
     {
-      "dimension": "Political",
-      "gsLinkage": "GS-4 & GS-2 (Fearless Truth to Power & Universal Fraternity)",
-      "coreArgument": "Guru Nanak critiqued tyrannical rulers and corrupt officials (*Raje sinh mukadam kutte* — corrupt kings and administrators preying on citizens), championing accountable, compassionate governance dedicated to *Sarbat da Bhala* (welfare of all).",
+      "dimension": "Personal Virtue & Truthful Conduct (Ik Onkar & Sach Aachar)",
+      "gsLinkage": "GS-4 (Foundational Civil Service Values: Integrity, Humility & Reasoned Dialogue)",
+      "coreArgument": "Guru Nanak rejected ascetic escapism, preaching engaged householder ethics (*Grahasta*): conquering the five inner vices (*Kam, Krodh, Lobh, Moh, Ahankar*) through mindfulness (*Naam Japo*), humility (*Nimrata*), and *Sach Aachar* (lived moral conduct)—while his *Sidh Gosht* dialogues modelled reasoned, non-hostile engagement in polarized times.",
       "constitutionalArticles": [
-        "Preamble (Fraternity assuring dignity of the individual)",
-        "Article 14 & 17 (Equality before law & abolition of caste untouchability)"
+        "Article 25 (Freedom of conscience and spiritual plurality)",
+        "Article 51A(h) (Humanism and spirit of inquiry over blind ritual)"
       ],
       "committeesOrJudgments": [
-        "2nd ARC 4th Report: Ethics in Governance (Citizen-centric accountability)",
+        "2nd ARC 4th Report (Foundational values: Integrity, Objectivity, Compassion)",
         "Nolan Committee Seven Principles of Public Life (Selflessness, Integrity, Honesty)"
       ],
       "govtSchemesOrExamples": [
-        "Citizen Charters & Social Audits curbing rent-seeking in district administration",
-        "Kartarpur Corridor as a symbol of cross-border peace and dialogue"
+        "Mission Karmayogi competency-based civil service ethics training",
+        "Nishkam Seva inspiring disaster-relief administrators and frontline volunteers"
       ]
     },
     {
-      "dimension": "Economic",
-      "gsLinkage": "GS-4 & GS-3 (Ethical Capitalism: Kirat Karo & Vand Chhako)",
-      "coreArgument": "In the famous 'Malik Bhago vs Bhai Lalo' parable, Guru Nanak rejected wealth amassed through exploitation in favor of honest manual labor (*Kirat Karo*) paired with voluntary sharing (*Vand Chhako*, traditionally *Dasvandh*—contributing 10% for community uplift)—anticipating Gandhian Trusteeship and ESG ethics.",
+      "dimension": "Economic Ethics & Trusteeship (Kirat Karo & Vand Chhako)",
+      "gsLinkage": "GS-4 & GS-3 (Ethical Capitalism, Honest Earning & Anti-Exploitation)",
+      "coreArgument": "In the classic 'Malik Bhago vs Bhai Lalo' parable, Guru Nanak rejected wealth amassed through coercion in favour of honest, non-exploitative labour (*Kirat Karo*) paired with voluntary community sharing (*Vand Chhako* and *Dasvandh*)—anticipating Gandhian Trusteeship and modern ESG accountability.",
       "constitutionalArticles": [
-        "Article 39(b)-(c) (Preventing wealth concentration detrimental to common good)"
+        "Article 39(b)-(c) (Preventing concentration of wealth to common detriment)"
       ],
       "committeesOrJudgments": [
         "Gandhiji's Doctrine of Trusteeship & Corporate Social Responsibility (Companies Act 2013, Sec 135)"
       ],
       "govtSchemesOrExamples": [
         "SEBI Business Responsibility & Sustainability Reporting (BRSR)",
-        "Micro-enterprise & cooperative dignity under NRLM Self-Help Groups"
+        "Cooperative dignity and rural livelihood collectives under NRLM Self-Help Groups"
       ]
     },
     {
-      "dimension": "Social",
-      "gsLinkage": "GS-4 & GS-1 (Dismantling Caste, Ritualism & Patriarchy via Pangat)",
-      "coreArgument": "By establishing *Sangat* (congregation) and *Pangat* (sitting together on the floor in *Langar* before meeting anyone), Guru Nanak dismantled caste pollution norms and elevated women's status against practices like Sati and seclusion.",
+      "dimension": "Social & Gender Justice (Sangat, Pangat & Asa Di Var)",
+      "gsLinkage": "GS-4 & GS-1 (Dismantling Caste Hierarchy & Patriarchy)",
+      "coreArgument": "By insisting on *Sangat* (equal congregation) and *Pangat* (sitting together on the floor in *Langar*), Guru Nanak challenged ritual purity norms and castigated practices degrading women, translating *Ik Onkar* (spiritual oneness) into tangible social equality.",
       "constitutionalArticles": [
-        "Article 15 (Prohibition of discrimination by caste, sex, or religion)",
+        "Article 14, 15 & 17 (Equality before law, non-discrimination & abolition of untouchability)",
         "Article 51A(e) (Renouncing practices derogatory to women's dignity)"
       ],
       "committeesOrJudgments": [
-        "Indian Young Lawyers Association (2018 - Equal dignity in sacred spaces)"
+        "Indian Young Lawyers Association v. State of Kerala (2018 — Equal dignity in sacred spaces)"
       ],
       "govtSchemesOrExamples": [
         "Langar tradition operationalizing SDG 2 (Zero Hunger) without stigma",
-        "PM POSHAN mid-day meal scheme breaking caste barriers in schools"
+        "PM POSHAN mid-day meals breaking caste segregation in public schools"
       ]
     },
     {
-      "dimension": "Technological",
-      "gsLinkage": "GS-4 & GS-3 (Mindfulness in the Attention Economy)",
-      "coreArgument": "*Naam Japo* (mindful remembrance of higher truth) counters modern algorithmic distraction, hyper-consumerism, and digital hostility; Guru Nanak's *Sidh Gosht* dialogue model promotes reasoned, respectful engagement over toxic polemics.",
+      "dimension": "Governance, Peace & Ecological Stewardship (Sarbat da Bhala)",
+      "gsLinkage": "GS-4, GS-2 & GS-3 (Fearless Accountability & Intergenerational Ecology)",
+      "coreArgument": "Guru Nanak spoke fearless truth to tyrannical rulers and corrupt functionaries (*Raje sinh mukadam kutte*), demanding governance rooted in *Sarbat da Bhala* (welfare of all), while *Pavan Guru, Pani Pita, Mata Dharat Mahat* elevated air, water, and earth from expendable inputs to sacred duties.",
       "constitutionalArticles": [
-        "Article 51A(h) (Humanism and spirit of inquiry—rejecting blind superstition)"
+        "Preamble (Fraternity assuring dignity of the individual)",
+        "Article 48A & 51A(g) (Environmental protection as constitutional mandate)"
       ],
       "committeesOrJudgments": [
-        "UNESCO Ethics of AI Recommendation (human dignity over algorithmic manipulation)"
+        "M.K. Ranjitsinh v. Union of India (2024 — Right against adverse climate impacts under Arts. 14 & 21)"
       ],
       "govtSchemesOrExamples": [
-        "Digital well-being & ethical tech initiatives countering online hate speech",
-        "Global Sikh digital heritage archives preserving syncretic *Shabad* traditions"
-      ]
-    },
-    {
-      "dimension": "Environmental",
-      "gsLinkage": "GS-4 & GS-3 (Sacred Ecology: Pavan Guru Pani Pita)",
-      "coreArgument": "Deifying air as teacher, water as father, and earth as mother (*Mata Dharat Mahat*), Guru Nanak framed environmental abuse as moral sacrilege long before modern climate summits—offering a cultural antidote to groundwater depletion and stubble burning.",
-      "constitutionalArticles": [
-        "Article 48A & 51A(g) (Environmental conservation as fundamental duty)"
-      ],
-      "committeesOrJudgments": [
-        "M.K. Ranjitsinh v. Union of India (2024 - Climate dignity)"
-      ],
-      "govtSchemesOrExamples": [
-        "Guru Nanak Sacred Forests (dense Miyawaki native forests planted across Punjab and India)",
-        "Mission LiFE (mindful consumption aligned with ecological limits)"
-      ]
-    },
-    {
-      "dimension": "Ethical & Legal",
-      "gsLinkage": "GS-4 (Applied Integrity: Truthful Living & Selfless Seva)",
-      "coreArgument": "Guru Nanak refused ascetic escapism, preaching engaged householder ethics (*Grahasta*): conquering the five inner vices (*Kam, Krodh, Lobh, Moh, Ahankar*) through humility (*Nimrata*), compassion (*Daya*), and selfless service (*Nishkam Seva*).",
-      "constitutionalArticles": [
-        "Article 25 (Freedom of conscience and spiritual plurality)"
-      ],
-      "committeesOrJudgments": [
-        "2nd ARC Civil Service Values (Compassion, Integrity, Dedication to Public Service)"
-      ],
-      "govtSchemesOrExamples": [
-        "Nishkam Seva inspiring disaster-relief civil servants and frontline volunteers"
+        "Citizen Charters & Social Audits curbing administrative rent-seeking",
+        "Community native afforestation ('Sacred Forests') & Mission LiFE mindful consumption"
       ]
     }
   ],

@@ -1,20 +1,20 @@
 export type UpscPaper = 'Essay' | 'GS-1' | 'GS-2' | 'GS-3' | 'GS-4';
 
+export type HookType =
+  | 'Quote'
+  | 'Empirical Data'
+  | 'Supreme Court Judgment'
+  | 'Historical & Social Tradition';
+
 export interface HookItem {
-  type: 'Quote' | 'Empirical Data' | 'Supreme Court Judgment';
+  type: HookType;
   attribution: string;
   content: string;
   examUsageNote: string;
 }
 
-export interface PestelDimension {
-  dimension:
-    | 'Political'
-    | 'Economic'
-    | 'Social'
-    | 'Technological'
-    | 'Environmental'
-    | 'Ethical & Legal';
+export interface AnalyticalDimension {
+  dimension: string;
   gsLinkage: string;
   coreArgument: string;
   constitutionalArticles: string[];
@@ -55,13 +55,15 @@ export interface Dossier {
   seoDescription: string;
   estimatedReadMinutes: number;
   publishedAt: string;
+  sources?: string[];
+  verificationStatus?: string;
   decodingTheDemand: {
     coreTension: string;
     hiddenKeywords: { term: string; examinerExpectation: string }[];
     scopeBoundary: string;
   };
   theHook: HookItem[];
-  multiDimensionalAnalysis: PestelDimension[];
+  multiDimensionalAnalysis: AnalyticalDimension[];
   counterArgumentsAndNuance: CounterArgumentItem[];
   wayForward: {
     synthesisStatement: string;
@@ -83,27 +85,4 @@ export interface ThemeCluster {
   highFrequencyKeywords: string[];
   totalHistoricalAppearances: number;
   dossiers: Dossier[];
-}
-
-export interface PipelineQueueItem {
-  id: string;
-  year: number;
-  paper: UpscPaper;
-  theme: string;
-  question: string;
-  slug: string;
-  status: 'published' | 'generating' | 'queued' | 'failed';
-  stage?: 'Stage 1: Decoding' | 'Stage 2: Dossier Synthesis' | 'Stage 3: Mermaid Validation' | 'Completed';
-  progressPercent: number;
-  updatedAt: string;
-}
-
-export interface PipelineStatusManifest {
-  pipelineVersion: string;
-  provider: string;
-  lastSyncedAt: string;
-  totalInCsv: number;
-  completedCount: number;
-  activeBatchId: string;
-  tasks: PipelineQueueItem[];
 }

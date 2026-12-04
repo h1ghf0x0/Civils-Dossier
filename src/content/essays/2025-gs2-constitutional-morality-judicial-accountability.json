@@ -1,0 +1,170 @@
+{
+  "id": "PYQ-2025-GS2-07",
+  "slug": "2025-gs2-constitutional-morality-judicial-accountability",
+  "title": "“Constitutional morality is the fulcrum which acts as an essential check upon the high functionaries and citizens alike…” In view of the above observation of the Supreme Court, explain the concept of constitutional morality and its application to ensure balance between judicial independence and judicial accountability in India.",
+  "year": 2025,
+  "paper": "GS-2",
+  "theme": "Polity & Constitutionalism",
+  "themeSlug": "polity-and-constitutionalism",
+  "tags": [
+    "Constitutional Morality",
+    "Judicial Independence",
+    "Judicial Accountability",
+    "Collegium",
+    "NJAC",
+    "Article 124",
+    "Master of Roster"
+  ],
+  "seoDescription": "UPSC GS-2 2025 dossier applying Constitutional Morality to balance judicial independence and accountability across Collegium, NJAC, Article 124, and RTI.",
+  "estimatedReadMinutes": 7,
+  "publishedAt": "2026-10-16",
+  "sources": [
+    "UPSC CSE Mains 2025 GS Paper-II (August 23, 2025)",
+    "Constituent Assembly Debates (Dr. B.R. Ambedkar, Nov 4, 1948)",
+    "Supreme Court: CPIO Supreme Court v. Subhash Chandra Agarwal (2019), NJAC (2015), K. Veeraswami (1991)"
+  ],
+  "verificationStatus": "Official UPSC Mains 2025 Question · Primary Sources Verified",
+  "decodingTheDemand": {
+    "coreTension": "Constitutional morality binds high functionaries—not just Parliament and the Executive, but the Judiciary itself. In 2025, UPSC directly asks candidates to apply constitutional morality as the *balancing fulcrum* between protecting judges from executive interference (independence) and preventing opaque self-regulation (accountability).",
+    "hiddenKeywords": [
+      {
+        "term": "Check upon high functionaries and citizens alike",
+        "examinerExpectation": "Acknowledge Dr. Ambedkar's Constituent Assembly framing (constitutional reverence + restraint) as a two-way restraint governing Executive, Legislature, Judiciary, and Civic Fraternity."
+      },
+      {
+        "term": "Balance judicial independence and judicial accountability",
+        "examinerExpectation": "Examine concrete tension zones: Collegium opacity vs NJAC strike-down, Master of the Roster discretion, CJI under RTI (2019), impeachment rigidity (Art 124(4)), in-house inquiry procedures, and post-retirement appointments."
+      }
+    ],
+    "scopeBoundary": "Do not repeat a generic essay on 'Constitutional Morality' alone; pivot explicitly to how constitutional morality disciplines both external executive encroachment AND internal judicial opacity."
+  },
+  "theHook": [
+    {
+      "type": "Quote",
+      "attribution": "Dr. B.R. Ambedkar (Constituent Assembly Debates, Nov 4, 1948, citing George Grote)",
+      "content": "Constitutional morality means a paramount reverence for the forms of the Constitution, enforcing obedience to authority acting under and within these forms, yet combined with the habit of open speech and institutional self-restraint.",
+      "examUsageNote": "Anchors constitutional morality as self-restraint by *all* organs of the State, including the Bench."
+    },
+    {
+      "type": "Supreme Court Judgment",
+      "attribution": "CPIO, Supreme Court of India v. Subhash Chandra Agarwal (2019)",
+      "content": "A 5-judge Constitution Bench brought the office of the Chief Justice of India under the Right to Information (RTI) Act, holding that judicial independence and public transparency are complementary facets of constitutional accountability rather than adversaries.",
+      "examUsageNote": "Direct precedent proving constitutional morality requires institutional transparency within the judiciary."
+    }
+  ],
+  "multiDimensionalAnalysis": [
+    {
+      "dimension": "Securing Judicial Independence as a Constitutional Anchor",
+      "gsLinkage": "GS-2 (Basic Structure & Separation of Powers)",
+      "coreArgument": "Constitutional morality prohibits the executive from packing courts, intimidating benches via selective transfers, or altering service conditions. An independent judiciary is the indispensable guardian of Part III rights against majoritarian excess.",
+      "constitutionalArticles": [
+        "Article 50 (Separation of Judiciary from Executive)",
+        "Article 124(4) & 217 (Security of tenure & rigorous impeachment threshold)",
+        "Article 121 & 211 (Bar on legislative discussion of judicial conduct)"
+      ],
+      "committeesOrJudgments": [
+        "Supreme Court Advocates-on-Record Assn. v. Union of India (NJAC Case, 2015)",
+        "Kesavananda Bharati v. State of Kerala (1973)"
+      ],
+      "govtSchemesOrExamples": [
+        "Consolidated Fund of India charging of Supreme Court salaries & expenses (Art 146)"
+      ]
+    },
+    {
+      "dimension": "Enforcing Internal Judicial Accountability",
+      "gsLinkage": "GS-2 & GS-4 (Collegium Transparency, In-House Mechanism & Ethics)",
+      "coreArgument": "Where judicial appointments remain largely self-selecting under the Collegium, constitutional morality demands objective criteria, recorded reasons, open RTI disclosures (Subhash Chandra Agarwal 2019), and credible in-house disciplinary accountability without shielding misconduct.",
+      "constitutionalArticles": [
+        "Article 124(2) (Consultative appointment architecture)",
+        "Article 19(1)(a) (Citizens' right to institutional transparency)"
+      ],
+      "committeesOrJudgments": [
+        "K. Veeraswami v. Union of India (1991 - Prior CJI sanction required for FIR against sitting judge)",
+        "Restatement of Values of Judicial Life (1997 Supreme Court resolution)",
+        "2nd ARC 4th Report (Ethics across public institutions)"
+      ],
+      "govtSchemesOrExamples": [
+        "Uploading Collegium resolution summaries on the Supreme Court website",
+        "National Judicial Data Grid (NJDG) tracking case-disposal accountability"
+      ]
+    },
+    {
+      "dimension": "Curbing Post-Retirement & Roster Discretion Risks",
+      "gsLinkage": "GS-2 (Institutional Integrity & Master of the Roster)",
+      "coreArgument": "Constitutional morality requires avoiding even the *appearance* of bias: immediate post-retirement executive appointments (tribunals, governorships, Rajya Sabha) and opaque 'Master of the Roster' bench-allocation powers test public confidence in impartiality.",
+      "constitutionalArticles": [
+        "Article 14 (Non-arbitrariness in administrative and judicial discretion)"
+      ],
+      "committeesOrJudgments": [
+        "Shanti Bhushan v. Supreme Court of India (2018 - Master of the Roster debate)",
+        "Law Commission of India 14th & 230th Reports (Cooling-off & judicial standards)"
+      ],
+      "govtSchemesOrExamples": [
+        "Proposed Judicial Standards and Accountability framework"
+      ]
+    }
+  ],
+  "counterArgumentsAndNuance": [
+    {
+      "thesisChallenge": "Over-intrusive external accountability bodies controlled by the executive risk chilling fearless judicial review against state excesses.",
+      "bureaucraticBalance": "Strengthen *structured peer-plus-independent* mechanisms (e.g., an updated Memorandum of Procedure with transparent eligibility metrics and a multi-stakeholder Judicial Complaints Commission insulated from political control)."
+    }
+  ],
+  "wayForward": {
+    "synthesisStatement": "Constitutional morality harmonizes independence and accountability when courts resist executive capture from without while practicing rigorous transparency, ethical self-restraint, and predictable administration from within.",
+    "pillars": [
+      {
+        "pillar": "Transparent Memorandum of Procedure (MoP)",
+        "sdgAlignment": "SDG 16.6 (Accountable & Transparent Institutions)",
+        "actionableMechanism": "Publish objective selection parameters, diversity metrics, and reasoned Collegium notes in line with the NJAC consequential order and Subhash Chandra Agarwal (2019)."
+      },
+      {
+        "pillar": "Statutory Judicial Standards & Cooling-Off Period",
+        "sdgAlignment": "SDG 16.3 (Rule of Law & Public Trust)",
+        "actionableMechanism": "Enact a consensus Judicial Standards and Accountability mechanism alongside a mandatory 2-year post-retirement cooling-off period before accepting government appointments."
+      },
+      {
+        "pillar": "Objective Roster & Live-Streamed Accountability",
+        "sdgAlignment": "SDG 16.10 (Public Access to Information)",
+        "actionableMechanism": "Codify automated, transparent rules for Constitution Bench allocation and expand live-streaming and NJDG dashboards across High Courts."
+      }
+    ]
+  },
+  "toppersUnderlineBox": [
+    {
+      "term": "Subhash Chandra Agarwal (2019) - CJI under RTI",
+      "category": "Case Study / Committee",
+      "memorizeNote": "Landmark ruling uniting judicial independence with public transparency."
+    },
+    {
+      "term": "NJAC Case (2015) & Articles 50, 124, 217",
+      "category": "Article / Statute",
+      "memorizeNote": "Constitutional architecture insulating judicial tenure while prompting MoP reform."
+    },
+    {
+      "term": "Restatement of Values of Judicial Life (1997)",
+      "category": "Case Study / Committee",
+      "memorizeNote": "Supreme Court's internal ethical code requiring aloofness from political/social favors."
+    },
+    {
+      "term": "K. Veeraswami (1991) & In-House Procedure",
+      "category": "Case Study / Committee",
+      "memorizeNote": "Governs criminal investigation safeguards and internal peer accountability."
+    },
+    {
+      "term": "Master of the Roster (Shanti Bhushan 2018)",
+      "category": "Keyword",
+      "memorizeNote": "Highlight need for transparent, rule-bound bench allocation."
+    },
+    {
+      "term": "Post-Retirement Cooling-Off Period",
+      "category": "Keyword",
+      "memorizeNote": "Preserves appearance of impartiality by preventing quid-pro-quo perceptions."
+    }
+  ],
+  "visualMindMap": {
+    "title": "Constitutional Morality Balancing Independence and Accountability",
+    "mermaidCode": "flowchart TD\n  Root[Constitutional Morality Fulcrum] --> Ind[Judicial Independence]\n  Root --> Acc[Judicial Accountability]\n  Ind --> I1[Art 50 Separation & Tenure Security]\n  Ind --> I2[NJAC 2015: Anti-Executive Capture]\n  Acc --> A1[CJI under RTI - Agarwal 2019]\n  Acc --> A2[Restatement of Judicial Values 1997]\n  Acc --> A3[Collegium & Roster Transparency]\n  I1 --> Bal[Balanced Fulcrum]\n  A1 --> Bal\n  Bal --> R1[Transparent MoP & Objective Roster]\n  Bal --> R2[2-Year Post-Retirement Cooling-Off]\n  Bal --> R3[Judicial Standards Mechanism]",
+    "caption": "Fig 13. Applying constitutional morality as the equilibrium between judicial autonomy and institutional accountability."
+  }
+}

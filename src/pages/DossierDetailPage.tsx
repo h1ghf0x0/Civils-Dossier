@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Printer } from 'lucide-react';
+import { ArrowLeft, Check, Printer, Share2 } from 'lucide-react';
 import { ALL_DOSSIERS } from '../content/essays';
 import { getRelatedDossiers } from '../utils/search';
 import { DossierCard } from '../components/DossierCard';
@@ -16,7 +16,7 @@ interface DossierDetailPageProps {
 const TOC_SECTIONS: TocSection[] = [
   { id: 'decoding-demand', label: '01. Decoding the Demand' },
   { id: 'the-hook', label: '02. The Hook & Anchors' },
-  { id: 'pestel-analysis', label: '03. PESTEL & GS Linkages' },
+  { id: 'pestel-analysis', label: '03. Multi-Dimensional Analysis' },
   { id: 'counter-arguments', label: '04. Counter-Arguments' },
   { id: 'way-forward', label: '05. Way Forward (SDGs)' },
   { id: 'toppers-underline', label: "06. Topper's Underline Box" },
@@ -25,6 +25,7 @@ const TOC_SECTIONS: TocSection[] = [
 
 export function DossierDetailPage({ isDark }: DossierDetailPageProps) {
   const { slug } = useParams<{ slug: string }>();
+  const [copiedShare, setCopiedShare] = useState(false);
 
   const dossier = useMemo(
     () => ALL_DOSSIERS.find((d) => d.slug === slug),
@@ -71,7 +72,7 @@ export function DossierDetailPage({ isDark }: DossierDetailPageProps) {
           Dossier not found
         </h1>
         <p className="mt-2 text-sm text-stone-600 dark:text-slate-400">
-          This PYQ may still be queued in the offline generation pipeline.
+          Explore published UPSC Mains dossiers from the main archive or by theme cluster.
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Link
@@ -82,10 +83,10 @@ export function DossierDetailPage({ isDark }: DossierDetailPageProps) {
             <span>Return to Archive</span>
           </Link>
           <Link
-            to="/pipeline"
+            to="/themes"
             className="inline-flex items-center gap-2 rounded-md border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 dark:border-slate-700 dark:text-slate-200"
           >
-            <span>View Pipeline Queue</span>
+            <span>Browse Theme Clusters</span>
           </Link>
         </div>
       </div>
@@ -124,14 +125,43 @@ export function DossierDetailPage({ isDark }: DossierDetailPageProps) {
           </span>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-[#F4F0E7] px-3.5 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:bg-stone-200/80 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
-        >
-          <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Print / Save Clean PDF</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={async () => {
+              const summary = `${dossier.title} (UPSC ${dossier.paper} ${dossier.year})\n${window.location.href}`;
+              try {
+                await navigator.clipboard.writeText(summary);
+                setCopiedShare(true);
+                setTimeout(() => setCopiedShare(false), 2000);
+              } catch {
+                // ignore clipboard failure
+              }
+            }}
+            className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-[#FBF9F5] px-3.5 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+          >
+            {copiedShare ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                <span>Copied for Telegram</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Share Study Link</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-[#F4F0E7] px-3.5 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:bg-stone-200/80 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+          >
+            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Print / Save Clean PDF</span>
+          </button>
+        </div>
       </div>
 
       {/* Article Layout: Main Column + Sticky ToC */}
@@ -169,6 +199,12 @@ export function DossierDetailPage({ isDark }: DossierDetailPageProps) {
               </span>
               {dossier.tags.join(' · ')}
             </p>
+            {dossier.verificationStatus && (
+              <p className="mt-2 text-xs text-emerald-800 dark:text-emerald-400">
+                <span className="font-semibold">Fact Verification: </span>
+                {dossier.verificationStatus}
+              </p>
+            )}
           </header>
 
           {/* Mobile Collapsible Jump-Menu */}
@@ -251,16 +287,16 @@ export function DossierDetailPage({ isDark }: DossierDetailPageProps) {
             </div>
           </section>
 
-          {/* 03. Multi-Dimensional Analysis (PESTEL + GS Linkages) */}
+          {/* 03. Multi-Dimensional Analysis */}
           <section
             id="pestel-analysis"
             className="scroll-mt-24 mt-12 border-t border-stone-200 pt-8 dark:border-slate-800"
           >
             <h2 className="font-serif text-2xl font-semibold text-stone-900 dark:text-slate-100">
-              03. Multi-Dimensional Analysis (PESTEL + GS Linkages)
+              03. Multi-Dimensional Analysis
             </h2>
             <p className="mt-2 text-sm text-stone-600 dark:text-slate-400">
-              Six-axis analytical matrix mapping every argument directly to Constitutional Articles, Committees, and operational Government Schemes.
+              {dossier.multiDimensionalAnalysis.length} paper-calibrated analytical lenses mapping arguments directly to Constitutional Articles, Committees, and Government Schemes.
             </p>
 
             <div className="mt-6 space-y-6">
@@ -274,7 +310,9 @@ export function DossierDetailPage({ isDark }: DossierDetailPageProps) {
                       <span className="mr-2 font-mono text-xs text-stone-400 dark:text-slate-500">
                         0{index + 1}
                       </span>
-                      {dim.dimension} Dimension
+                      {dim.dimension.split(' ').length <= 3 && !dim.dimension.includes('(')
+                        ? `${dim.dimension} Dimension`
+                        : dim.dimension}
                     </h3>
                     <span className="font-mono text-xs font-medium text-amber-900 dark:text-amber-400">
                       {dim.gsLinkage}
@@ -444,9 +482,25 @@ export function DossierDetailPage({ isDark }: DossierDetailPageProps) {
             />
           </section>
 
+          {dossier.sources && dossier.sources.length > 0 && (
+            <section
+              aria-label="Primary sources and citations"
+              className="mt-10 rounded-lg border border-stone-200 bg-[#FBF9F5] p-5 dark:border-slate-800 dark:bg-slate-900/50"
+            >
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-slate-400">
+                Primary Sources &amp; Reference Basis
+              </h2>
+              <ul className="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-stone-700 dark:text-slate-300">
+                {dossier.sources.map((src) => (
+                  <li key={src}>{src}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {/* Print-Only Brand Watermark Footer */}
           <footer className="print-only mt-10 border-t border-stone-300 pt-4 text-center text-[9pt] text-stone-600">
-            Civils Dossier · Anti-Fluff UPSC PYQ Research Engine · {dossier.id} ({dossier.paper} {dossier.year}) · Clean Print Edition for Personal Study &amp; Telegram Sharing
+            Civils Dossier · UPSC CSE Mains &amp; Essay Revision Archive · {dossier.id} ({dossier.paper} {dossier.year}) · Clean Print Edition for Personal Study &amp; Study Groups
           </footer>
         </article>
 

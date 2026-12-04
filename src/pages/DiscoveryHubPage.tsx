@@ -2,9 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, RotateCcw, Search, X } from 'lucide-react';
 import { ALL_DOSSIERS } from '../content/essays';
-import pipelineManifest from '../data/pipeline_status.json';
-import type { PipelineQueueItem, UpscPaper } from '../types/dossier';
-import { computePipelineSummary } from '../utils/pipeline';
+import type { UpscPaper } from '../types/dossier';
+import { extractAnchorIndex } from '../utils/anchors';
 import {
   buildThemeClusters,
   getAvailableYears,
@@ -30,10 +29,7 @@ export function DiscoveryHubPage() {
 
   const years = useMemo(() => getAvailableYears(ALL_DOSSIERS), []);
   const themeClusters = useMemo(() => buildThemeClusters(ALL_DOSSIERS), []);
-  const pipelineSummary = useMemo(
-    () => computePipelineSummary(pipelineManifest.tasks as PipelineQueueItem[]),
-    []
-  );
+  const anchorIndex = useMemo(() => extractAnchorIndex(ALL_DOSSIERS), []);
 
   const filteredDossiers = useMemo(
     () =>
@@ -65,39 +61,42 @@ export function DiscoveryHubPage() {
       '@type': 'WebSite',
       name: 'Civils Dossier',
       description:
-        'Zero-cost, static-first UPSC PYQ Research & Essay Dossier engine with PESTEL analysis, Constitutional citations, and Mermaid mind-maps.',
+        'Search UPSC CSE Mains & Essay PYQs by Constitutional Article, Supreme Court judgment, and theme with exam-ready answer dossiers and revision mind-maps.',
       url: typeof window !== 'undefined' ? window.location.origin : '',
     }),
     []
   );
 
+  const latestYear = years[0] ?? 2026;
+  const earliestYear = years[years.length - 1] ?? 2021;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <SeoHead
-        title="Civils Dossier – Anti-Fluff UPSC PYQ & Essay Research Engine"
-        description="Data-backed, examiner-calibrated UPSC Civil Services PYQ dossiers with PESTEL linkages, Constitutional articles, Supreme Court judgments, and Mermaid mind-maps."
+        title="Civils Dossier – Search UPSC PYQs by Article, Case Law & Theme"
+        description="Exam-calibrated UPSC CSE Mains & Essay dossiers (2021–2026) searchable by Constitutional Article, Supreme Court judgment, committee report, and theme."
         jsonLd={homeJsonLd}
       />
 
       {/* Editorial Hero Section */}
       <section className="border-b border-stone-200 pb-10 dark:border-slate-800">
         <p className="text-xs font-semibold uppercase tracking-widest text-amber-900 dark:text-amber-400">
-          Static UPSC CSE Mains &amp; Essay Archive
+          UPSC CSE Mains &amp; Essay Archive ({earliestYear}–{latestYear})
         </p>
         <h1 className="mt-3 max-w-3xl font-serif text-3xl font-bold leading-tight tracking-tight text-stone-900 sm:text-5xl dark:text-slate-50">
-          Anti-Fluff, Data-Backed UPSC PYQ Research Engine
+          Search UPSC PYQs by Constitutional Article, Supreme Court Judgment &amp; Theme
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg dark:text-slate-300">
-          Built for serious Civil Services aspirants tired of verbose AI essays. Every dossier decodes examiner intent, anchors arguments in Constitutional Articles and Supreme Court rulings, and maps revision structures visually.
+          Structured, data-verified Mains dossiers built for answer-writing marks—decoding examiner demand, mapping multi-dimensional policy linkages, and condensing revision mind-maps ready for clean PDF printing.
         </p>
 
-        {/* Unboxed operational summary strip */}
+        {/* Unboxed aspirant coverage strip */}
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-stone-600 dark:text-slate-400">
           <span className="tabular-nums">
             <strong className="font-semibold text-stone-900 dark:text-slate-100">
               {ALL_DOSSIERS.length}
             </strong>{' '}
-            Complete Dossiers
+            Complete Dossiers ({earliestYear}–{latestYear})
           </span>
           <span aria-hidden="true">·</span>
           <span className="tabular-nums">
@@ -109,16 +108,16 @@ export function DiscoveryHubPage() {
           <span aria-hidden="true">·</span>
           <span className="tabular-nums">
             <strong className="font-semibold text-stone-900 dark:text-slate-100">
-              {pipelineSummary.published}/{pipelineSummary.total}
+              {anchorIndex.articles.length + anchorIndex.judgmentsAndCommittees.length}
             </strong>{' '}
-            CSV Batch Progress
+            Indexed Articles &amp; Cases
           </span>
           <span aria-hidden="true">·</span>
           <Link
-            to="/pipeline"
+            to="/anchors"
             className="font-semibold text-amber-900 hover:underline dark:text-amber-400"
           >
-            Inspect Offline Pipeline →
+            Browse Articles &amp; Cases Index →
           </Link>
         </div>
       </section>

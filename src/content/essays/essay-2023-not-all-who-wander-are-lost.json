@@ -35,18 +35,24 @@
     ],
     "scopeBoundary": "Avoid reducing Tolkien's line to travel blogging or career coaching advice. Span civilizational history, fundamental science, economic entrepreneurship, education reform, and constitutional freedom of movement."
   },
+  "sources": [
+    "Economic Survey 2016-17, Chapter 12: India on the Move and Churning (Ministry of Finance)",
+    "Supreme Court of India: Maneka Gandhi v. Union of India (1978)",
+    "National Education Policy (NEP) 2020 — Academic Bank of Credits"
+  ],
+  "verificationStatus": "Verified against Economic Survey 2016-17 & Supreme Court Record",
   "theHook": [
     {
       "type": "Quote",
-      "attribution": "Gautama Buddha & Rabindranath Tagore (Gitanjali)",
-      "content": "Before enlightenment, Siddhartha Gautama left royal certainty to wander as a Shramana—proving that stepping outside prescribed structures is often the precondition for moral clarity.",
-      "examUsageNote": "Grounds Tolkien's Western literary quote in India's indigenous Parivrajaka (wandering seeker) tradition."
+      "attribution": "J.R.R. Tolkien (The Fellowship of the Ring, 1954)",
+      "content": "All that is gold does not glitter, not all those who wander are lost; the old that is strong does not wither, deep roots are not reached by the frost.",
+      "examUsageNote": "Use the exact literary stanza to contrast superficial external polish ('glitter') with deep-rooted exploratory resilience."
     },
     {
       "type": "Empirical Data",
-      "attribution": "Economic Survey & DPIIT Startup India Statistics",
-      "content": "India hosts over 1.17 lakh DPIIT-recognized startups across 670+ districts; nearly half of global unicorn breakthroughs originate from founders who pivoted away from their original business thesis after exploratory market discovery.",
-      "examUsageNote": "Illustrates how entrepreneurial 'pivoting' is structured wandering that discovers real societal demand."
+      "attribution": "Economic Survey 2016-17 (Ministry of Finance, Indian Railways UTS Analysis)",
+      "content": "Analyzing unreserved railway passenger traffic for the first time, the Economic Survey estimated inter-state work-related migration at roughly 9 million people annually since 2011—far exceeding the 3–4 million previously assumed—showing how economic mobility stitches India's labor markets together.",
+      "examUsageNote": "Verified primary government data illustrating economic wandering as an engine of national integration and demanding portable welfare."
     },
     {
       "type": "Supreme Court Judgment",

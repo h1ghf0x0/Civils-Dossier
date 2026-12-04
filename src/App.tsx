@@ -5,7 +5,8 @@ import { Footer } from './components/Footer';
 import { DiscoveryHubPage } from './pages/DiscoveryHubPage';
 import { ThemeMasterPage } from './pages/ThemeMasterPage';
 import { DossierDetailPage } from './pages/DossierDetailPage';
-import { PipelinePage } from './pages/PipelinePage';
+import { AnchorsIndexPage } from './pages/AnchorsIndexPage';
+import { ValidatorPage } from './pages/ValidatorPage';
 import { AboutPage } from './pages/AboutPage';
 
 function ScrollToTop() {
@@ -56,7 +57,8 @@ export default function App() {
               path="/pyq/:slug"
               element={<DossierDetailPage isDark={isDark} />}
             />
-            <Route path="/pipeline" element={<PipelinePage />} />
+            <Route path="/anchors" element={<AnchorsIndexPage />} />
+            <Route path="/validator" element={<ValidatorPage isDark={isDark} />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<DiscoveryHubPage />} />
           </Routes>

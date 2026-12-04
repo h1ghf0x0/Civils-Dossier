@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """
-Civils Dossier — Offline Zero-Cost UPSC PYQ Dossier Generator
--------------------------------------------------------------
-Reads `data/pyqs_sample.csv`, runs the 3-stage Anti-ChatGPT prompt pipeline via
-Google Gemini free tier (with optional Groq fallback), validates schema + Mermaid
-syntax, writes static JSON dossiers into `src/content/essays/`, regenerates
-`src/content/essays/index.ts`, and updates `src/data/pipeline_status.json`.
+Civils Dossier — Optional CLI Batch Dossier Generator
+-----------------------------------------------------
+Optional CLI companion to the zero-script `/validator` workflow. Reads a CSV
+queue, checks ALL existing `.json` files in `src/content/essays/` by `id`,
+`slug`, and normalized `title` to avoid duplicates, generates paper-calibrated
+dossiers via Gemini/Groq, validates schema + Mermaid syntax, and writes directly
+to `src/content/essays/`.
+
+Vite auto-discovers all `.json` files via `import.meta.glob('./*.json')`, so no
+manual index rewriting or status manifest updates are needed.
 
 Usage:
   pip install -r requirements.txt
-  cp .env.example .env  # add GEMINI_API_KEY (and optionally GROQ_API_KEY)
-  python scripts/generate_dossiers.py --limit 3
+  cp .env.example .env
   python scripts/generate_dossiers.py --dry-run
+  python scripts/generate_dossiers.py --limit 3
 """
 
 from __future__ import annotations
@@ -32,35 +36,90 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT_DIR / "data" / "pyqs_sample.csv"
 ESSAYS_DIR = ROOT_DIR / "src" / "content" / "essays"
-STATUS_MANIFEST_PATH = ROOT_DIR / "src" / "data" / "pipeline_status.json"
-
-REQUIRED_DIMENSIONS = {
-    "Political",
-    "Economic",
-    "Social",
-    "Technological",
-    "Environmental",
-    "Ethical & Legal",
-}
 
 GEMINI_MODEL = "gemini-2.5-flash"
 GROQ_MODEL = "llama-3.3-70b-versatile"
-REQUEST_INTERVAL_SEC = 4.5  # Stay well within free-tier RPM limits
+REQUEST_INTERVAL_SEC = 4.5
 MAX_RETRIES = 3
 
+STOP_WORDS = {
+    "the",
+    "and",
+    "for",
+    "with",
+    "that",
+    "this",
+    "what",
+    "discuss",
+    "examine",
+    "comment",
+    "explain",
+    "analyze",
+    "whether",
+    "role",
+    "of",
+    "in",
+    "on",
+    "to",
+    "is",
+    "are",
+    "a",
+    "an",
+}
 
-def slugify(paper: str, year: str | int, question: str) -> str:
+
+def fnv1a_32_base36(text: str) -> str:
+    h = 0x811C9DC5
+    for ch in text:
+        h ^= ord(ch)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    alphabet = "0123456789abcdefghijklmnopqrstuvwxyz"
+    if h == 0:
+        return "0"
+    digits: list[str] = []
+    n = h
+    while n:
+        n, rem = divmod(n, 36)
+        digits.append(alphabet[rem])
+    return "".join(reversed(digits))[:4]
+
+
+def create_safe_slug(paper: str, year: str | int, question: str) -> str:
     clean_paper = re.sub(r"[^a-z0-9]+", "", paper.lower())
-    words = re.findall(r"[a-z0-9]+", question.lower())[:6]
-    return f"{clean_paper}-{year}-{'-'.join(words)}"
+    tokens = [
+        w
+        for w in re.findall(r"[a-z0-9]+", question.lower())
+        if w not in STOP_WORDS
+    ][:6]
+    body = "-".join(tokens) if tokens else "pyq"
+    return f"{clean_paper}-{year}-{body}-{fnv1a_32_base36(question)}"
 
 
 def theme_slugify(theme: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", theme.lower()).strip("-")
 
 
-def utc_now_iso() -> str:
-    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def normalize_title(title: str) -> str:
+    return re.sub(r"\s+", " ", title.strip().lower())
+
+
+def load_existing_index() -> tuple[set[str], set[str], set[str]]:
+    ids: set[str] = set()
+    slugs: set[str] = set()
+    titles: set[str] = set()
+    for jf in sorted(ESSAYS_DIR.glob("*.json")):
+        try:
+            payload = json.loads(jf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(payload, dict):
+            if payload.get("id"):
+                ids.add(str(payload["id"]).strip())
+            if payload.get("slug"):
+                slugs.add(str(payload["slug"]).strip())
+            if payload.get("title"):
+                titles.add(normalize_title(str(payload["title"])))
+    return ids, slugs, titles
 
 
 def strip_json_fences(raw: str) -> str:
@@ -85,7 +144,6 @@ def validate_mermaid_flowchart(code: str) -> tuple[bool, str]:
             if len(parts) != 2 or not parts[0] or not parts[1]:
                 return False, f"Invalid edge syntax on line {idx}: {stripped}"
             for part in parts:
-                # Allow bare node ID or ID[Label]
                 if "[" in part:
                     if not node_pattern.match(part):
                         return False, f"Malformed node bracket on line {idx}: {part}"
@@ -124,12 +182,12 @@ def validate_dossier_schema(data: dict[str, Any]) -> tuple[bool, str]:
     if missing:
         return False, f"Missing top-level keys: {sorted(missing)}"
 
-    dims = {d.get("dimension") for d in data.get("multiDimensionalAnalysis", [])}
-    if dims != REQUIRED_DIMENSIONS:
-        return False, f"PESTEL mismatch. Expected {REQUIRED_DIMENSIONS}, got {dims}"
+    dims = data.get("multiDimensionalAnalysis", [])
+    if not isinstance(dims, list) or len(dims) < 3:
+        return False, "multiDimensionalAnalysis must contain at least 3 paper-calibrated dimensions."
 
-    if len(data.get("toppersUnderlineBox", [])) < 6:
-        return False, "toppersUnderlineBox must contain at least 6 items."
+    if len(data.get("toppersUnderlineBox", [])) < 4:
+        return False, "toppersUnderlineBox must contain at least 4 items."
 
     mermaid_code = data.get("visualMindMap", {}).get("mermaidCode", "")
     ok, msg = validate_mermaid_flowchart(mermaid_code)
@@ -159,7 +217,7 @@ class LLMClient:
         response = client.models.generate_content(
             model=GEMINI_MODEL,
             contents=prompt,
-            config={"response_mime_type": "application/json", "temperature": 0.35},
+            config={"response_mime_type": "application/json", "temperature": 0.3},
         )
         return response.text or ""
 
@@ -176,7 +234,7 @@ class LLMClient:
                 },
                 {"role": "user", "content": prompt},
             ],
-            temperature=0.35,
+            temperature=0.3,
             response_format={"type": "json_object"},
         )
         return completion.choices[0].message.content or ""
@@ -205,133 +263,33 @@ class LLMClient:
         raise RuntimeError(f"All configured LLM providers failed. Last error: {last_err}")
 
 
-def build_stage1_prompt(row: dict[str, str]) -> str:
+def build_master_prompt(row: dict[str, str]) -> str:
     return f"""
-Decode this UPSC Civil Services Mains PYQ for serious aspirants.
+Prepare a rigorous, zero-fluff UPSC CSE dossier JSON payload for:
 Question: "{row['question']}"
 Paper: {row['paper']} | Year: {row['year']} | Theme: {row['theme']}
 
-Return strictly valid JSON with keys:
-- "decodingTheDemand": {{
-    "coreTension": string,
-    "hiddenKeywords": [{{"term": string, "examinerExpectation": string}}],
-    "scopeBoundary": string
-  }}
-- "theHook": [
-    {{"type": "Quote" | "Empirical Data" | "Supreme Court Judgment", "attribution": string, "content": string, "examUsageNote": string}}
-  ] (provide 3 verified items; never fabricate statistics or citations)
-- "verifiedAnchors": {{
-    "articles": [string],
-    "judgmentsAndCommittees": [string],
-    "schemesAndCaseStudies": [string]
-  }}
-""".strip()
-
-
-def build_stage2_prompt(row: dict[str, str], stage1: dict[str, Any]) -> str:
-    return f"""
-Using the verified Stage 1 anchors below, write the complete UPSC Dossier JSON body.
-Question: "{row['question']}" ({row['paper']} {row['year']})
-Stage 1 Anchors: {json.dumps(stage1, ensure_ascii=False)}
-
 Rules:
-1. "multiDimensionalAnalysis" MUST include all 6 dimensions in exact order:
-   "Political", "Economic", "Social", "Technological", "Environmental", "Ethical & Legal".
-   Each object requires: "dimension", "gsLinkage", "coreArgument", "constitutionalArticles" (array), "committeesOrJudgments" (array), "govtSchemesOrExamples" (array).
-2. "counterArgumentsAndNuance": 2 to 3 objects with "thesisChallenge" and "bureaucraticBalance".
-3. "wayForward": {{"synthesisStatement": string, "pillars": [{{"pillar": string, "sdgAlignment": string, "actionableMechanism": string}}]}} (3 pillars).
-4. "toppersUnderlineBox": 6 to 8 objects with "term", "category" ("Keyword" | "Article / Statute" | "Case Study / Committee" | "Data Anchor"), "memorizeNote".
-5. Also include "seoDescription" (120-160 chars), "estimatedReadMinutes" (integer 6-10), and "tags" (5-7 concise keywords).
-No fluff, no generic filler. Return strictly valid JSON.
+- Never invent quotes, report years, or case names. Include "sources" (list of primary reports/SC rulings) and "verificationStatus".
+- Adapt "multiDimensionalAnalysis" (4 to 6 lenses) to the paper's true answer shape (do not pad GS-4 or Philosophy essays with forced Technological sections).
+- Include 1 to 3 items in "theHook" using "Quote", "Empirical Data", "Supreme Court Judgment", or "Historical & Social Tradition".
+- Include 4 to 8 items in "toppersUnderlineBox".
+- "visualMindMap.mermaidCode" must begin with "flowchart TD", use alphanumeric node IDs, and contain zero quotes or parentheses inside [...] labels.
+
+Return strictly valid JSON with keys:
+"seoDescription", "estimatedReadMinutes", "tags", "sources", "verificationStatus",
+"decodingTheDemand", "theHook", "multiDimensionalAnalysis",
+"counterArgumentsAndNuance", "wayForward", "toppersUnderlineBox", "visualMindMap".
 """.strip()
-
-
-def build_stage3_prompt(row: dict[str, str], stage2: dict[str, Any]) -> str:
-    return f"""
-Create a Mermaid.js flowchart summarizing this UPSC dossier: "{row['question']}".
-Synthesis reference: {json.dumps(stage2.get('wayForward', {}), ensure_ascii=False)}
-
-STRICT SYNTAX RULES:
-1. Must begin with "flowchart TD".
-2. Node IDs must be alphanumeric only (Root, P1, P2, E1).
-3. Put labels inside square brackets WITHOUT quotes, parentheses, curly braces, or ampersands: e.g. P1[Rule of Law and Art 14]
-4. Use simple arrows: -->
-5. Total 12 to 15 nodes.
-
-Return strictly valid JSON:
-{{
-  "title": string,
-  "mermaidCode": string,
-  "caption": string
-}}
-""".strip()
-
-
-def load_status_manifest() -> dict[str, Any]:
-    if STATUS_MANIFEST_PATH.exists():
-        return json.loads(STATUS_MANIFEST_PATH.read_text(encoding="utf-8"))
-    return {
-        "pipelineVersion": "1.0.0",
-        "provider": "Google Gemini (gemini-2.5-flash) / Groq Fallback",
-        "lastSyncedAt": utc_now_iso(),
-        "totalInCsv": 0,
-        "completedCount": 0,
-        "activeBatchId": f"BATCH-{dt.date.today().isoformat()}",
-        "tasks": [],
-    }
-
-
-def save_status_manifest(manifest: dict[str, Any]) -> None:
-    manifest["lastSyncedAt"] = utc_now_iso()
-    manifest["completedCount"] = sum(1 for t in manifest["tasks"] if t["status"] == "published")
-    manifest["totalInCsv"] = len(manifest["tasks"])
-    STATUS_MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATUS_MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-
-
-def update_task_status(
-    manifest: dict[str, Any],
-    pyq_id: str,
-    status: str,
-    stage: str,
-    progress: int,
-) -> None:
-    for task in manifest["tasks"]:
-        if task["id"] == pyq_id:
-            task["status"] = status
-            task["stage"] = stage
-            task["progressPercent"] = progress
-            task["updatedAt"] = utc_now_iso()
-            break
-    save_status_manifest(manifest)
-
-
-def regenerate_essays_index() -> None:
-    json_files = sorted(ESSAYS_DIR.glob("*.json"))
-    imports: list[str] = []
-    vars_list: list[str] = []
-    for idx, jf in enumerate(json_files):
-        var_name = f"dossier_{idx}"
-        imports.append(f"import {var_name} from './{jf.name}';")
-        vars_list.append(f"  {var_name} as Dossier,")
-
-    content = (
-        "import type { Dossier } from '../../types/dossier';\n"
-        + "\n".join(imports)
-        + "\n\nexport const ALL_DOSSIERS: Dossier[] = [\n"
-        + "\n".join(vars_list)
-        + "\n].sort((a, b) => b.year - a.year || a.paper.localeCompare(b.paper));\n"
-    )
-    (ESSAYS_DIR / "index.ts").write_text(content, encoding="utf-8")
 
 
 def main() -> int:
     load_dotenv(ROOT_DIR / ".env")
 
-    parser = argparse.ArgumentParser(description="Batch-generate static UPSC PYQ dossiers.")
+    parser = argparse.ArgumentParser(description="Optional batch generator for UPSC PYQ dossiers.")
     parser.add_argument("--limit", type=int, default=5, help="Max new dossiers to generate per run.")
     parser.add_argument("--provider", choices=["gemini", "groq"], default=os.getenv("LLM_PROVIDER", "gemini"))
-    parser.add_argument("--dry-run", action="store_true", help="Validate CSV and existing dossiers without calling APIs.")
+    parser.add_argument("--dry-run", action="store_true", help="Check CSV queue against existing dossiers without calling APIs.")
     args = parser.parse_args()
 
     if not CSV_PATH.exists():
@@ -342,57 +300,30 @@ def main() -> int:
     with CSV_PATH.open("r", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
 
-    manifest = load_status_manifest()
-    existing_ids = {t["id"] for t in manifest.get("tasks", [])}
+    existing_ids, existing_slugs, existing_titles = load_existing_index()
+
+    pending_rows: list[tuple[dict[str, str], str]] = []
     for row in rows:
-        slug = slugify(row["paper"], row["year"], row["question"])
-        json_exists = (ESSAYS_DIR / f"{slug}.json").exists()
-        if row["id"] not in existing_ids:
-            manifest["tasks"].append(
-                {
-                    "id": row["id"],
-                    "year": int(row["year"]),
-                    "paper": row["paper"],
-                    "theme": row["theme"],
-                    "question": row["question"],
-                    "slug": slug,
-                    "status": "published" if json_exists else "queued",
-                    "stage": "Completed" if json_exists else "Stage 1: Decoding",
-                    "progressPercent": 100 if json_exists else 0,
-                    "updatedAt": utc_now_iso(),
-                }
-            )
-    save_status_manifest(manifest)
+        slug = create_safe_slug(row["paper"], row["year"], row["question"])
+        norm_title = normalize_title(row["question"])
+        if row["id"].strip() in existing_ids or slug in existing_slugs or norm_title in existing_titles:
+            continue
+        pending_rows.append((row, slug))
 
     if args.dry_run:
-        published = sum(1 for r in rows if (ESSAYS_DIR / f"{slugify(r['paper'], r['year'], r['question'])}.json").exists())
-        print(f"[dry-run] CSV rows: {len(rows)} | Existing dossiers: {published} | Pending: {len(rows) - published}")
+        print(f"[dry-run] CSV rows: {len(rows)} | Already published: {len(rows) - len(pending_rows)} | Pending: {len(pending_rows)}")
         return 0
 
     client = LLMClient(preferred_provider=args.provider)
     generated = 0
 
-    for row in rows:
+    for row, slug in pending_rows:
         if generated >= args.limit:
             break
 
-        slug = slugify(row["paper"], row["year"], row["question"])
-        target_file = ESSAYS_DIR / f"{slug}.json"
-        if target_file.exists():
-            print(f"[skip] {row['id']} ({slug}) already exists.")
-            continue
-
         print(f"[run] Generating {row['id']} -> {slug}")
         try:
-            update_task_status(manifest, row["id"], "generating", "Stage 1: Decoding", 25)
-            stage1 = client.generate_json(build_stage1_prompt(row))
-
-            update_task_status(manifest, row["id"], "generating", "Stage 2: Dossier Synthesis", 60)
-            stage2 = client.generate_json(build_stage2_prompt(row, stage1))
-
-            update_task_status(manifest, row["id"], "generating", "Stage 3: Mermaid Validation", 85)
-            stage3 = client.generate_json(build_stage3_prompt(row, stage2))
-
+            body = client.generate_json(build_master_prompt(row))
             dossier: dict[str, Any] = {
                 "id": row["id"],
                 "slug": slug,
@@ -401,32 +332,32 @@ def main() -> int:
                 "paper": row["paper"],
                 "theme": row["theme"],
                 "themeSlug": theme_slugify(row["theme"]),
-                "tags": stage2.get("tags", [row["theme"], row["paper"], row["year"]]),
-                "seoDescription": stage2["seoDescription"],
-                "estimatedReadMinutes": int(stage2.get("estimatedReadMinutes", 8)),
+                "tags": body.get("tags", [row["theme"], row["paper"], row["year"]]),
+                "seoDescription": body["seoDescription"],
+                "estimatedReadMinutes": int(body.get("estimatedReadMinutes", 7)),
                 "publishedAt": dt.date.today().isoformat(),
-                "decodingTheDemand": stage1["decodingTheDemand"],
-                "theHook": stage1["theHook"],
-                "multiDimensionalAnalysis": stage2["multiDimensionalAnalysis"],
-                "counterArgumentsAndNuance": stage2["counterArgumentsAndNuance"],
-                "wayForward": stage2["wayForward"],
-                "toppersUnderlineBox": stage2["toppersUnderlineBox"],
-                "visualMindMap": stage3,
+                "sources": body.get("sources", []),
+                "verificationStatus": body.get("verificationStatus", "Requires manual primary-source review"),
+                "decodingTheDemand": body["decodingTheDemand"],
+                "theHook": body["theHook"],
+                "multiDimensionalAnalysis": body["multiDimensionalAnalysis"],
+                "counterArgumentsAndNuance": body["counterArgumentsAndNuance"],
+                "wayForward": body["wayForward"],
+                "toppersUnderlineBox": body["toppersUnderlineBox"],
+                "visualMindMap": body["visualMindMap"],
             }
 
             ok, err = validate_dossier_schema(dossier)
             if not ok:
                 raise ValueError(f"Validation failed for {slug}: {err}")
 
+            target_file = ESSAYS_DIR / f"{slug}.json"
             target_file.write_text(json.dumps(dossier, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            update_task_status(manifest, row["id"], "published", "Completed", 100)
-            regenerate_essays_index()
             generated += 1
             print(f"[ok] Saved {target_file.name}")
 
         except Exception as exc:
             print(f"[error] Failed {row['id']}: {exc}", file=sys.stderr)
-            update_task_status(manifest, row["id"], "failed", "Stage 1: Decoding", 0)
 
     print(f"Batch complete. Newly generated dossiers: {generated}")
     return 0

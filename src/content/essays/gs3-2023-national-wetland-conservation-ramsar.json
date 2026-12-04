@@ -32,23 +32,30 @@
     ],
     "scopeBoundary": "Do not merely list 10 Ramsar names. Critically evaluate NWCP/NPCA funding ratios, State Wetland Authority capacity under Wetlands (Conservation and Management) Rules 2017, and community co-management."
   },
+  "sources": [
+    "MoEFCC & PIB Releases (October 2026: 103 Indian Ramsar Sites across 13.87 lakh ha)",
+    "SAC-ISRO National Wetland Inventory & Assessment (2011 & Decadal Change Atlas)",
+    "Supreme Court of India: M.K. Balakrishnan v. Union of India (2017)",
+    "Wetlands (Conservation and Management) Rules, 2017"
+  ],
+  "verificationStatus": "Verified against MoEFCC Oct 2026 Ramsar Tally & SAC-ISRO Atlas",
   "theHook": [
     {
       "type": "Empirical Data",
-      "attribution": "MoEFCC & Space Applications Centre (SAC) National Wetland Inventory",
-      "content": "India holds over 2.31 lakh mapped wetlands (exceeding 15.98 million hectares, ~4.86% of geographical area) and leads Asia with 80+ Ramsar Sites of International Importance—anchored by Chilika Lake (first Ramsar site, 1981) and Sundarbans (largest).",
-      "examUsageNote": "Provides precise geospatial scale and Ramsar leadership context right in the introduction."
+      "attribution": "MoEFCC & SAC-ISRO National Wetland Inventory (Updated Oct 2026)",
+      "content": "India's National Wetland Atlas mapped 2,01,503 wetlands exceeding 2.25 hectares (expanding to ~2.31 lakh+ sites when smaller waterbodies under 2.25 ha are included, covering ~15.98 million ha). Globally, India ranks 1st in Asia and 3rd worldwide with 103 Ramsar Sites spanning over 13.87 lakh hectares (including Sukhna Wetland and Sauj Jheel added in 2026).",
+      "examUsageNote": "Reconciles the 2.01 lakh vs 2.31 lakh inventory figures transparently while quoting the latest 103 Ramsar count."
     },
     {
       "type": "Empirical Data",
       "attribution": "Amrit Dharohar & Wetlands Rejuvenation Programme (MoEFCC)",
-      "content": "Under the 2023 Amrit Dharohar initiative, India shifted wetland policy from fenced prohibition toward 'wise use'—integrating nature tourism, blue-carbon mangrove restoration (MISHTI), and local community livelihoods across Ramsar landscapes.",
+      "content": "Under the Amrit Dharohar framework, India shifted wetland policy from fenced prohibition toward 'wise use'—integrating nature tourism, blue-carbon mangrove restoration (MISHTI), and local community livelihoods across Ramsar landscapes.",
       "examUsageNote": "Links traditional conservation to contemporary budget-backed sustainable livelihood models."
     },
     {
       "type": "Supreme Court Judgment",
       "attribution": "M.K. Balakrishnan v. Union of India (2017)",
-      "content": "The Supreme Court directed strict inventorying and statutory protection of over 2,01,503 wetlands (>2.25 ha) mapped in the National Wetland Atlas under Rule 4 of the Wetland Rules to halt unchecked real-estate reclamation.",
+      "content": "The Supreme Court directed strict inventorying and statutory protection of the 2,01,503 wetlands (>2.25 ha) mapped in the 2011 National Wetland Atlas under Rule 4 of the Wetland Rules to halt unchecked real-estate reclamation.",
       "examUsageNote": "Essential legal milestone enforcing baseline protection beyond notified Ramsar Sites."
     }
   ],
@@ -190,9 +197,9 @@
       "memorizeNote": "Issued under EPA 1986; empowers State Wetland Authorities for wise-use governance."
     },
     {
-      "term": "Key Ramsar Sites (80+ Total)",
+      "term": "India's Ramsar Network (103 Sites)",
       "category": "Data Anchor",
-      "memorizeNote": "Chilika (1981), Keoladeo, Loktak (Montreux), Sundarbans, Wular, Vembanad-Kol, East Kolkata Wetlands, Tso Kar."
+      "memorizeNote": "1st in Asia & 3rd globally (13.87 lakh+ ha); includes Chilika (1981), Keoladeo, Loktak (Montreux), Sundarbans, Wular, East Kolkata Wetlands, and 2026 additions Sukhna & Sauj Jheel."
     },
     {
       "term": "M.K. Balakrishnan v. Union of India (2017)",

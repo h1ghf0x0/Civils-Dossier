@@ -10,8 +10,8 @@ interface HeaderProps {
 const NAV_ITEMS = [
   { to: '/', label: 'All Dossiers' },
   { to: '/themes', label: 'Themes' },
-  { to: '/pipeline', label: 'Pipeline' },
-  { to: '/about', label: 'Methodology' },
+  { to: '/anchors', label: 'Articles & Cases' },
+  { to: '/about', label: 'About' },
 ];
 
 export function Header({ isDark, onToggleTheme }: HeaderProps) {

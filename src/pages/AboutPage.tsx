@@ -5,62 +5,69 @@ export function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
       <SeoHead
-        title="Editorial Methodology & Zero-Cost Architecture – Civils Dossier"
-        description="How Civils Dossier produces examiner-calibrated UPSC PYQ dossiers using a 3-stage offline pipeline and zero-cost static hosting."
+        title="About & Answer-Writing Approach – Civils Dossier"
+        description="How Civils Dossier structures UPSC CSE Mains & Essay Previous Year Questions into high-yield, source-verified revision sheets."
       />
 
       <header className="border-b border-stone-200 pb-8 dark:border-slate-800">
         <p className="text-xs font-semibold uppercase tracking-widest text-amber-900 dark:text-amber-400">
-          Editorial Constitution
+          For UPSC CSE Aspirants
         </p>
         <h1 className="mt-2 font-serif text-3xl font-bold text-stone-900 sm:text-4xl dark:text-slate-50">
-          Why Static-First Beats Generic AI Essays
+          Structured Marks Over Generic Essays
         </h1>
         <p className="mt-3 text-base leading-relaxed text-stone-600 dark:text-slate-300">
-          Serious UPSC preparation requires institutional precision, not real-time chatbot verbosity. Our workflow separates offline research synthesis from fast, distraction-free reading.
+          In UPSC Mains, 150-word and 250-word answers reward clarity of demand, authentic constitutional or empirical anchors, balanced administrative judgment, and crisp structure—not verbose filler.
         </p>
       </header>
 
       <div className="mt-10 space-y-10">
         <section>
           <h2 className="font-serif text-2xl font-semibold text-stone-900 dark:text-slate-100">
-            01. The 3-Stage “Anti-ChatGPT” Pipeline
+            01. Calibrated to Each Paper&apos;s Answer Shape
           </h2>
           <p className="mt-3 font-serif text-base leading-relaxed text-stone-700 dark:text-slate-300">
-            Standard prompts produce bloated prose filled with clichés. Our offline generator (<code className="font-mono text-xs">scripts/generate_dossiers.py</code>) enforces three isolated stages defined in <code className="font-mono text-xs">prompts/upsc_pipeline_prompts.md</code>:
+            An Ethics (GS-4) case or moral thinker prompt requires different framing than a Polity (GS-2) institutional critique or a philosophical Essay. Rather than forcing identical boilerplate across every paper, each dossier adapts its analytical lenses to fit what earns marks in that specific paper:
           </p>
           <ol className="mt-4 space-y-3 border-t border-stone-200 pt-4 text-sm text-stone-700 dark:border-slate-800 dark:text-slate-300">
             <li>
-              <strong>Stage 1 — Question Decoder &amp; Fact Extractor:</strong> Isolates hidden philosophical tensions and locks in verified Quotes, NITI Aayog/Economic Survey datasets, and Supreme Court benches before any prose is written.
+              <strong>01 · Decoding the Demand:</strong> Pinpoints the hidden tension inside UPSC&apos;s exact question phrasing and highlights traps that lose marks.
             </li>
             <li>
-              <strong>Stage 2 — Strict Examiner-Bait Writer:</strong> Maps all 6 PESTEL dimensions to explicit GS Papers, Constitutional Articles, Committees, and Government Schemes alongside balanced bureaucratic counter-arguments.
+              <strong>02 · Source-Verified Hooks &amp; Citations:</strong> Grounds openings in named Supreme Court benches, Constituent Assembly debates, Economic Survey chapters, ISFR datasets, or Parliamentary committees.
             </li>
             <li>
-              <strong>Stage 3 — Mermaid.js Mind-Map Validator:</strong> Compiles a crisp visual flowchart with automated bracket and syntax verification so diagrams never fail on mobile or print exports.
+              <strong>03 · Recall &amp; Mind-Map Sheet:</strong> Distills 4–8 underline-ready keywords, Articles, and a visual flowchart so you can revise an entire PYQ in five minutes before Mains.
             </li>
           </ol>
         </section>
 
         <section className="border-t border-stone-200 pt-8 dark:border-slate-800">
           <h2 className="font-serif text-2xl font-semibold text-stone-900 dark:text-slate-100">
-            02. ₹0 Runtime Architecture on Cloudflare Pages
+            02. Built for Uninterrupted Study &amp; Clean PDFs
           </h2>
           <p className="mt-3 font-serif text-base leading-relaxed text-stone-700 dark:text-slate-300">
-            Every dossier lives as a version-controlled JSON artifact inside <code className="font-mono text-xs">src/content/essays/</code>. Search runs 100% locally in the browser via Fuse.js, mind-maps render client-side via Mermaid, and clean PDFs export directly through native <code className="font-mono text-xs">@media print</code> stylesheets.
+            Every dossier opens cleanly in Warm Paper Light Mode or Slate Dark Mode, exports directly to clutter-free A4 PDFs via your browser print menu, and connects cross-paper citations in the{' '}
+            <Link
+              to="/anchors"
+              className="font-semibold text-amber-900 underline dark:text-amber-400"
+            >
+              Articles &amp; Cases Index
+            </Link>
+            .
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/"
               className="rounded-md bg-stone-900 px-4 py-2 text-xs font-semibold text-stone-50 hover:bg-stone-800 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
             >
-              Browse Dossiers
+              Browse All Dossiers
             </Link>
             <Link
-              to="/pipeline"
+              to="/anchors"
               className="rounded-md border border-stone-300 px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              View Pipeline Status
+              Search by Article &amp; Case Law
             </Link>
           </div>
         </section>

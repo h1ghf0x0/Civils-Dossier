@@ -32,6 +32,12 @@
     ],
     "scopeBoundary": "Avoid turning this into a purely environmental essay listing deforestation threats or afforestation schemes. Keep the metaphorical and empirical bridge sharp: every forest principle must illuminate better economic design—supply chains, fiscal federalism, corporate governance, and circular markets."
   },
+  "sources": [
+    "Partha Dasgupta Review on the Economics of Biodiversity (HM Treasury, 2021)",
+    "India State of Forest Report (ISFR) 2023 — Forest Survey of India (PIB)",
+    "15th Finance Commission Report (Forest & Ecology Horizontal Devolution)"
+  ],
+  "verificationStatus": "Verified against ISFR 2023 & 15th Finance Commission Report",
   "theHook": [
     {
       "type": "Empirical Data",
@@ -41,8 +47,8 @@
     },
     {
       "type": "Empirical Data",
-      "attribution": "15th Finance Commission & India State of Forest Report (ISFR)",
-      "content": "India holds 24.62% geographical area under forest and tree cover (ISFR 2021), and the 15th Finance Commission assigned a 10% horizontal devolution weightage to 'Forest and Ecology'—directly rewarding states for maintaining ecological infrastructure.",
+      "attribution": "15th Finance Commission & India State of Forest Report (ISFR 2023)",
+      "content": "India's combined forest and tree cover reached 25.17% of geographical area (8,27,357 sq km under ISFR 2023, up from 24.62% in ISFR 2021), while the 15th Finance Commission assigned a 10% horizontal devolution weightage to 'Forest and Ecology'—directly rewarding states for maintaining ecological infrastructure.",
       "examUsageNote": "Demonstrates how Indian fiscal federalism prices ecological excellence into Centre-State revenue transfers."
     },
     {
@@ -217,9 +223,9 @@
       "memorizeNote": "Dictionary definition of forest + legal doctrine of Intergenerational Equity."
     },
     {
-      "term": "ISFR 24.62% Cover & 2.5-3B Tonnes NDC Sink",
+      "term": "ISFR 2023: 25.17% Cover & 2.5-3B Tonnes NDC Sink",
       "category": "Data Anchor",
-      "memorizeNote": "Essential Indian empirical figures linking forest cover to Paris climate commitments."
+      "memorizeNote": "Updated FSI benchmark (21.76% forest + 3.41% tree cover = 8,27,357 sq km) linking ecological assets to Paris NDC commitments."
     },
     {
       "term": "Articles 48A, 51A(g) & Concurrent Entry 17A",

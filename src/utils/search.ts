@@ -28,7 +28,7 @@ const THEME_METADATA: Record<
     description:
       'Cross-cutting GS-3 & Essay themes uniting ecological stewardship, natural capital accounting, wetlands governance, and climate federalism.',
     revisionSummary:
-      'Reframe conservation as macroeconomic infrastructure: cite the Dasgupta Review, 15th Finance Commission (10% Forest & Ecology devolution), ISFR 24.62% cover, NPCA/Wetlands Rules 2017, Ramsar Sites (80+), and Article 48A / 51A(g).',
+      'Reframe conservation as macroeconomic infrastructure: cite the Dasgupta Review, 15th Finance Commission (10% Forest & Ecology devolution), ISFR 2023 (25.17% cover), NPCA/Wetlands Rules 2017, Ramsar Sites (103 total), and Article 48A / 51A(g).',
   },
   'philosophy-and-ethics': {
     description:
