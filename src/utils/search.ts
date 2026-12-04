@@ -26,9 +26,45 @@ const THEME_METADATA: Record<
   },
   'environment-and-economy': {
     description:
-      'Cross-cutting GS-3 & Essay themes uniting ecological stewardship, natural capital accounting, circular bioeconomy, and climate federalism.',
+      'Cross-cutting GS-3 & Essay themes uniting ecological stewardship, natural capital accounting, wetlands governance, and climate federalism.',
     revisionSummary:
-      'Reframe conservation as macroeconomic infrastructure: cite the Dasgupta Review, 15th Finance Commission (10% Forest & Ecology devolution), ISFR 24.62% cover, FRA 2006 (Mendha Lekha), and Article 48A / 51A(g).',
+      'Reframe conservation as macroeconomic infrastructure: cite the Dasgupta Review, 15th Finance Commission (10% Forest & Ecology devolution), ISFR 24.62% cover, NPCA/Wetlands Rules 2017, Ramsar Sites (80+), and Article 48A / 51A(g).',
+  },
+  'philosophy-and-ethics': {
+    description:
+      'Philosophical explorations of non-linear human inquiry, intellectual freedom, scientific serendipity, and ethical purpose.',
+    revisionSummary:
+      'Distinguish purposeful exploration (Parivrajaka tradition, Gandhi 1915 tour, ANRF blue-sky R&D, NEP 2020) from aimless policy drift or distress migration; ground mobility in Article 19(1)(d) and Maneka Gandhi (1978).',
+  },
+  'governance-and-philosophy': {
+    description:
+      'Administrative philosophy examining risk-taking courage, institutional reform, and moving beyond bureaucratic status-quoism.',
+    revisionSummary:
+      'Contrast policy paralysis with calibrated boldness (1991 reforms, IBC, Chandrayaan-3, Art 326 suffrage), guarded by Section 17A PC Act, Article 311, and robust social shock-absorbers.',
+  },
+  'governance-and-federalism': {
+    description:
+      'GS-2 institutional analysis of State Legislatures, Presiding Officers, Tenth Schedule impartiality, and cooperative federalism.',
+    revisionSummary:
+      'Cite Articles 178–212, Keisham Meghachandra (2020) 3-month deadline, Nabam Rebia (2016), Ashish Shelar (2022), PRS sitting-day metrics, and Westminster Speaker neutrality alongside NeVA e-Vidhan.',
+  },
+  'secularism-and-society': {
+    description:
+      'GS-1 sociological and constitutional inquiry into Indian pluralism, syncretism, minority safeguards, and civic fraternity.',
+    revisionSummary:
+      'Use Rajeev Bhargava’s Principled Distance, contrast pluralistic integration (Art 29–30) against forced assimilation, and anchor in Ashoka’s Rock Edict XII, Bhakti-Sufi synthesis, and S.R. Bommai (1994).',
+  },
+  'moral-thinkers-and-ethics': {
+    description:
+      'GS-4 moral philosophy translating Indian and global ethical thinkers into public administration, equity, and ecological stewardship.',
+    revisionSummary:
+      'Link Guru Nanak Dev’s triad (Naam Japo, Kirat Karo, Vand Chhako), Ik Onkar, Sach Aachar, and Pavan Guru Pani Pita directly to anti-corruption, ESG trusteeship, and SDG Zero Hunger (Langar).',
+  },
+  'ai-tech-and-ethics': {
+    description:
+      'Technology ethics exploring algorithmic profiling, cognitive privacy, surveillance capitalism, and human-centered digital governance.',
+    revisionSummary:
+      'Balance Socratic self-examination and Shoshana Zuboff’s critique against open DPI empowerment (ONDC, DIKSHA), anchored legally by K.S. Puttaswamy (2017) and the DPDP Act 2023.',
   },
 };
 
